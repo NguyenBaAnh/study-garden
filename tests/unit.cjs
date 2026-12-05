@@ -1,0 +1,16 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const src=fs.readFileSync('app.js','utf8');
+const ctx=vm.createContext({URL,Date});
+vm.runInContext(src.split('\n')[0]+'\n'+src.match(/const safeUrl=s=>\{[^\n]+?\};/)[0]+'\n'+src.match(/function occurs\(x,d\)\{[^\n]+\}/)[0]+ '\nthis.test={esc,day,safeUrl,occurs}',ctx);
+const {esc,day,safeUrl,occurs}=ctx.test;
+assert.equal(esc('<script>"&'), '&lt;script&gt;&quot;&amp;');
+assert.equal(day(new Date(2026,11,5)), '2026-12-05');
+assert.equal(safeUrl('https://example.com'),'https://example.com/');
+assert.throws(()=>safeUrl('javascript:alert(1)'));
+assert.throws(()=>safeUrl('data:text/html,test'));
+assert.equal(occurs({date:'2026-12-05',repeat:'weekly'},'2026-12-12'),true);
+assert.equal(occurs({date:'2026-12-05',repeat:'weekly'},'2026-11-28'),false);
+assert.equal(occurs({date:'2026-12-05',repeat:'weekly'},'2026-12-13'),false);
+assert.equal(occurs({date:'2026-12-05',repeat:'none'},'2026-12-12'),false);
+assert.equal(occurs({date:'2026-12-05',repeat:'none'},'2026-12-05'),true);
+console.log('PASS 10 unit assertions');

@@ -1,0 +1,20 @@
+from playwright.sync_api import sync_playwright
+import tempfile, pathlib, datetime, json
+with sync_playwright() as p:
+ b=p.chromium.launch(args=['--no-sandbox']); c=b.new_context(accept_downloads=True); s=c.new_page(); errors=[]; s.on('pageerror',lambda e:errors.append(str(e))); s.goto('http://localhost:8000/'); s.wait_for_selector('#mode');
+ def nav(name): s.locator('#nav button').filter(has_text=name).click()
+ def fill(name,value): s.locator('#fields [name='+name+']').fill(value)
+ def submit(): s.locator('#modalform button[type=submit]').click(); s.wait_for_selector('#modal',state='hidden')
+ def register(email): s.locator('#email').fill(email);s.locator('#password').fill('test123456');s.locator('#register').click();s.wait_for_selector('#app')
+ register('a@example.com'); assert s.locator('#username').inner_text()=='a@example.com'; print('PASS register')
+ s.locator('#theme').click(); assert 'dark' in s.locator('body').get_attribute('class');s.locator('#theme').click();print('PASS theme')
+ s.locator('#newfolder').click();fill('name','Vật lý');submit();s.locator('#tree button').filter(has_text='Vật lý').click();s.locator('#addfile').click();fill('title','Bài 1');s.locator('[name=file]').set_input_files({'name':'lesson.txt','mimeType':'text/plain','buffer':b'hello'});submit();assert s.locator('#filelist').inner_text().find('Bài 1')>=0
+ with s.expect_download() as dl:s.locator('[data-open]').click()
+ assert dl.value.suggested_filename=='lesson.txt';print('PASS folder upload download')
+ nav('Ghi chú');s.locator('#addnote').click();fill('title','Công thức');fill('body','<script>hello</script>');submit();assert s.locator('.note p').inner_text()=='<script>hello</script>';s.locator('[data-edit=notes]').click();fill('body','Đã sửa');submit();assert s.locator('.note p').inner_text()=='Đã sửa';print('PASS note edit escaping')
+ nav('Lịch học');s.locator('#addevent').click();fill('title','Học toán');s.locator('[name=repeat]').select_option('weekly');submit();assert s.locator('.event').count()==1;s.locator('#next').click();assert s.locator('.event').count()==1;s.locator('#enableSound').click();print('PASS weekly calendar and sound activation')
+ nav('Kỷ niệm');s.locator('#addmemory').click();fill('title','Ảnh');s.locator('[name=file]').set_input_files({'name':'tiny.gif','mimeType':'image/gif','buffer':bytes.fromhex('47494638396101000100800000000000ffffff21f90401000000002c00000000010001000002024401003b')});submit();s.wait_for_selector('.media');s.wait_for_function("document.querySelector('.media')?.naturalWidth > 0");print('PASS GIF upload')
+ nav('Cá nhân hóa');s.locator('#wallurl').fill('https://example.com/a.png');s.locator('#savewall').click();s.wait_for_function("document.querySelector('#wall').style.backgroundImage.includes('example.com')");s.locator('#resetwall').click();print('PASS custom wallpaper')
+ s.reload();s.wait_for_selector('#app');nav('Ghi chú');assert s.locator('.note p').inner_text()=='Đã sửa';print('PASS persistence')
+ s.locator('#logout').click();register('b@example.com');nav('Ghi chú');assert s.locator('.note').count()==0;nav('Trò chuyện');s.locator('#peer').fill('a@example.com');s.locator('#peerform button').click();s.locator('#message').fill('Xin chào!');s.locator('#sendform button').click();assert 'Xin chào!' in s.locator('#chatlog').inner_text();s.locator('#logout').click();s.locator('#email').fill('a@example.com');s.locator('#password').fill('test123456');s.locator('#authform button[type=submit]').click();s.wait_for_selector('#app');nav('Trò chuyện');s.locator('#peer').fill('b@example.com');s.locator('#peerform button').click();assert 'Xin chào!' in s.locator('#chatlog').inner_text();print('PASS account isolation and two-account local chat')
+ nav('Tổng quan');s.screenshot(path='/mnt/data/study-garden-preview.png',full_page=True);s.set_viewport_size({'width':390,'height':844});assert s.evaluate('document.documentElement.scrollWidth <= innerWidth');print('PASS mobile layout');assert not errors,errors;print('PASS no browser JS exceptions');b.close()

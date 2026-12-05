@@ -1,0 +1,4 @@
+Study Garden V2.4
+PASS: app.js and sw.js syntax.
+PASS: 10 original, 6 XLSX, 21 music URL, 5 directory assertions (42 total).
+NOT TESTED: browser UI integration and live Firebase sync/deployment in this revision.
