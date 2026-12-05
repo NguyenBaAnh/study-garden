@@ -12,5 +12,6 @@ window.GardenCloudFiles=(()=>{
  async function verify(u,key){const r=await req(u,API+'/'+valid(key)+'?fields=appProperties,trashed');const m=await r.json();if(m.trashed||m.appProperties?.gardenUid!==u.uid)throw Error('Tep khong thuoc tai khoan Study Garden nay');}
  async function download(u,key){await verify(u,key);return (await req(u,API+'/'+valid(key)+'?alt=media')).blob();}
  async function remove(u,key){await verify(u,key);await req(u,API+'/'+valid(key),{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({trashed:true})});}
- return {LIMIT,configured,connected,connect,disconnect,upload,download,remove};
+ async function probe(u){await req(u,'https://www.googleapis.com/drive/v3/about?fields=user(permissionId),storageQuota');return true;}
+ return {LIMIT,configured,connected,connect,disconnect,upload,download,remove,probe};
 })();
