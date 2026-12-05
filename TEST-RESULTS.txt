@@ -1,4 +1,4 @@
-Study Garden V2.4
-PASS: app.js and sw.js syntax.
-PASS: 10 original, 6 XLSX, 21 music URL, 5 directory assertions (42 total).
-NOT TESTED: browser UI integration and live Firebase sync/deployment in this revision.
+Study Garden V2.5
+PASS: app.js and sw.js syntax; 51 unit assertions (42 previous + 9 explorer/unread).
+BLOCKED: Chromium navigation to localhost ERR_BLOCKED_BY_ADMINISTRATOR.
+NOT TESTED: live Firebase, real notifications, browser integration.

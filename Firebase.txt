@@ -1,0 +1,21 @@
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyCT6y3zVPGxUTK4xFhm039pFQEu2-nF4eQ",
+  authDomain: "study-garden-c9196.firebaseapp.com",
+  projectId: "study-garden-c9196",
+  storageBucket: "study-garden-c9196.firebasestorage.app",
+  messagingSenderId: "392999390396",
+  appId: "1:392999390396:web:7860ba4954b364bb2994b9",
+  measurementId: "G-0KZQ5VFG71"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);

@@ -55,3 +55,10 @@ Kiểm thử: `node tests/music_test.cjs`.
 
 ## V2.4 - Danh bạ trò chuyện
 Mở Trò chuyện để xem danh bạ, tìm theo email (không phân biệt hoa thường), chọn người nhận hoặc làm mới. Tài khoản đang dùng không xuất hiện. Chế độ local chỉ liệt kê tài khoản đăng ký trong cùng trình duyệt. Firebase liệt kê hồ sơ `profiles` được tạo khi người dùng đăng nhập vào Study Garden; không truy cập danh sách quản trị Firebase Auth. Quy tắc Firestore hiện có cho phép người đã xác thực đọc email hồ sơ, vì vậy chỉ dùng cho nhóm tin cậy; email sẽ hiển thị cho thành viên khác. Không cần nâng cấp Blaze. Giữ nguyên config.js khi cập nhật.
+
+## V2.5 - thu muc, biet danh, thong bao
+- Tài liệu và Kỷ niệm: thư mục riêng, thư mục con, breadcrumb, hiển thị tên file gốc (file upload) và URL cho liên kết; có thể di chuyển tệp. File cũ nằm ở vị trí cũ, album cũ nằm tại gốc.
+- Chat: biệt danh cá nhân cho từng người, lưu trong garden riêng; tìm theo biệt danh. Bộ đếm đỏ theo tin nhận chưa đọc, tối đa 100 tin gần nhất mỗi phòng; dấu đã đọc lưu theo tài khoản trên từng trình duyệt. Thông báo trong trang và chuông khi trang mở; cấp quyền trình duyệt nếu muốn thông báo hệ thống khi tab ẩn. Không có push khi đóng trang. Tin cũ chưa đánh dấu có thể hiện là chưa đọc.
+- Hiệu ứng đầu lâu rơi thay hoa; vẫn giữ nền cẩm tú cầu.
+- Không cần đổi Firestore Rules V2.4. Giữ nguyên config.js đang kết nối Firebase khi cập nhật. Không xóa .git, Local Storage, IndexedDB. Nếu dùng Git, kiểm tra git status trước khi commit.
+- Thử bằng hai tài khoản ở hai trình duyệt; mở trang ngoài Chat, gửi tin từ tài khoản khác, kiểm tra huy hiệu, mở cuộc trò chuyện để xóa số. Tính năng thông báo hệ thống phụ thuộc quyền trình duyệt. Dữ liệu tệp upload vẫn lưu cục bộ.

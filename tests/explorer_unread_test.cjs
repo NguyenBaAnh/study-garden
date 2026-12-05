@@ -1,0 +1,11 @@
+const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
+const src=fs.readFileSync('app.js','utf8');const ctx=vm.createContext({URL});
+vm.runInContext(src.slice(src.indexOf('function pathParts('),src.indexOf('function folderOptions('))+';this.pathParts=pathParts;this.originalName=originalName;',ctx);
+assert.equal(Array.from(ctx.pathParts([{id:'a',name:'A',parent:''},{id:'b',name:'B',parent:'a'}],'b'),x=>x.name).join('/'),'A/B');
+assert.equal(ctx.pathParts([{id:'a',parent:'a'}],'a').length,1);
+assert.equal(ctx.originalName({filename:'goc.pdf',title:'Khac'}),'goc.pdf');
+assert.equal(ctx.originalName({url:'https://example.com/Bai%20tap.pdf'}),'Bai tap.pdf');
+assert.equal(ctx.originalName({title:'Cu'}),'Cu');
+vm.runInContext("let user={uid:'a'},unreadRooms=new Map([['a|b',[{id:'1',to:'a'},{id:'2',to:'a'},{id:'3',to:'b'}]],['a|c',[{id:'4',to:'a'}]]]),readMarks={'a|b':['1']};"+src.slice(src.indexOf('function unreadCount('),src.indexOf('function paintUnread('))+';this.count=unreadCount;',ctx);
+assert.equal(ctx.count(),2);assert.equal(ctx.count('b'),1);assert.equal(ctx.count('c'),1);assert.equal(ctx.count('d'),0);
+console.log('PASS 9 explorer/unread assertions');
