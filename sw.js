@@ -1,4 +1,4 @@
-const CACHE='study-garden-v2-8-0', V='2.8.0';
+const CACHE='study-garden-v2-8-1', V='2.8.1';
 const FILES=['./','./index.html','./style.css?v='+V,'./app.js?v='+V,'./excel.js?v='+V,'./music.js?v='+V,'./config.js?v='+V,'./update.js?v='+V,'./storage-config.js?v='+V,'./cloud-files.js?v='+V,'./merge.js?v='+V,'./assets/garden.svg','./assets/icon.svg','./manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^study-garden-v\d/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

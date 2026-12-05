@@ -1,2 +1,4 @@
-// Fill in the public project URL and publishable key, never a secret/service_role key.
-window.GARDEN_STORAGE = null;
+// Public OAuth web client ID only. Never put a client secret here.
+window.GARDEN_STORAGE = {
+    clientId: "392999390396-oolq9s6dmg1cfv8sn62per81i02jqli4.apps.googleusercontent.com"
+};
