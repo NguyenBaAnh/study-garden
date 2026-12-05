@@ -1,4 +1,4 @@
-const CACHE='study-garden-v4-0-0', V='4.0.0';
+const CACHE='study-garden-v4-0-1', V='4.0.1';
 const FILES=['./','./index.html','./style.css?v='+V,'./app.js?v='+V,'./excel.js?v='+V,'./music.js?v='+V,'./config.js?v='+V,'./update.js?v='+V,'./storage-config.js?v='+V,'./cloud-files.js?v='+V,'./merge.js?v='+V,'./stability.js?v='+V,'./stem.js?v='+V,'./stem.css?v='+V,'./biostat.js?v='+V,'./biostat.css?v='+V,'./molecular.js?v='+V,'./molecular.css?v='+V,'./bioinfo.js?v='+V,'./bioinfo.css?v='+V,'./chemphys.js?v='+V,'./chemphys.css?v='+V,'./labbook.js?v='+V,'./labbook.css?v='+V,'./research.js?v='+V,'./research.css?v='+V,'./thesis.js?v='+V,'./thesis.css?v='+V,'./unimath.js?v='+V,'./unimath.css?v='+V,'./advanced.js?v='+V,'./advanced.css?v='+V,'./assets/garden.svg','./assets/icon.svg','./manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^study-garden-v\d/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

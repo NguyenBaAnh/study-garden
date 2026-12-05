@@ -22,3 +22,5 @@
 /* V4.0: expandable research navigation */
 .research-nav{min-width:0}.research-submenu{display:grid;gap:3px;margin:4px 0 6px 12px;padding-left:8px;border-left:2px solid var(--line)}.research-submenu[hidden]{display:none!important}.research-submenu button{font-size:.88rem;white-space:normal;overflow-wrap:anywhere;padding:8px 9px}.research-nav>button{font-weight:700}.research-nav>button:focus-visible,.research-submenu button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 @media(max-width:760px){#nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible}#nav>button{width:100%;white-space:normal}.research-nav{grid-column:1/-1}.research-nav>button{width:100%;white-space:normal}.research-submenu{grid-template-columns:repeat(2,minmax(0,1fr))}.research-submenu button{width:100%;white-space:normal}}
+
+.brand{display:flex;align-items:center;gap:8px}.brand-icon{width:32px;height:32px;flex:none;border-radius:9px}@media(max-width:600px){.brand-icon{width:26px;height:26px}.brand{gap:5px}}
