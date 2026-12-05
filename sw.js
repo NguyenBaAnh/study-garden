@@ -1,1 +1,9 @@
-const CACHE='study-garden-v2-5',FILES=['./','./index.html','./style.css','./app.js','./excel.js','./music.js','./config.js','./assets/garden.svg','./assets/icon.svg','./manifest.webmanifest'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('study-garden-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;e.respondWith(fetch(e.request).catch(()=>caches.match(e.request).then(r=>r||Response.error())))})
+const CACHE='study-garden-v2-6-0', V='2.6.0';
+const FILES=['./','./index.html','./style.css?v='+V,'./app.js?v='+V,'./excel.js?v='+V,'./music.js?v='+V,'./config.js?v='+V,'./update.js?v='+V,'./assets/garden.svg','./assets/icon.svg','./manifest.webmanifest'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>/^study-garden-v\d/.test(k)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{
+ const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;
+ if(u.pathname.endsWith('/version.json')){e.respondWith(fetch(r,{cache:'no-store'}));return;}
+ e.respondWith((async()=>{try{return await fetch(r,{cache:'no-cache'});}catch(err){const c=await caches.open(CACHE);return await c.match(r)||(r.mode==='navigate'?await c.match('./index.html'):null)||Response.error();}})());
+});
