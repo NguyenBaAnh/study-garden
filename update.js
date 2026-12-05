@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const VERSION = '3.9.0';
+  const VERSION = '4.0.0';
   const button = document.getElementById('garden-update');
   const banner = document.getElementById('garden-update-banner');
   const message = document.getElementById('garden-update-message');
